@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Persona Research & Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --midnight: #2e1a47; --warm-ivory: #f7f3ee; --sand-gold: #bca37a; --charcoal-soft: #333333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--warm-ivory); font-family: 'Montserrat', sans-serif; color: var(--charcoal-soft); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        header { padding: 4vh 5%; border-bottom: 1px solid rgba(46, 26, 71, 0.08); text-align: center; }
+        .brand-name { font-family: 'Playfair Display', serif; font-size: clamp(20px, 4.5vw, 42px); font-weight: 900; line-height: 1.1; text-transform: uppercase; letter-spacing: 4px; color: var(--midnight); }
+        main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; max-width: 1100px; margin: 0 auto; width: 100%; padding: 0 5%; align-items: center; gap: 80px; }
+        .info-side { padding-right: 40px; border-right: 1px solid rgba(46, 26, 71, 0.1); }
+        .tagline { font-size: 13px; text-transform: uppercase; letter-spacing: 5px; color: var(--sand-gold); font-weight: 900; margin-bottom: 15px; display: block; }
+        .instruction-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; line-height: 1.6; opacity: 0.7; }
+        .form-side { width: 100%; display: flex; justify-content: flex-start; }
+        .login-form { width: 100%; max-width: 400px; }
+        .input-group { margin-bottom: 30px; }
+        .input-group label { display: block; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+        .input-group input { width: 100%; background: transparent; border: none; border-bottom: 2px solid rgba(46, 26, 71, 0.2); padding: 12px 0; font-size: 18px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--midnight); }
+        .input-group input:focus { outline: none; border-bottom: 2px solid var(--midnight); }
+        .btn-luxury { background: var(--midnight); color: white; border: none; padding: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; font-size: 13px; cursor: pointer; width: 100%; transition: 0.4s; }
+        .btn-luxury:hover { background: var(--sand-gold); color: var(--midnight); }
+        .error-msg { color: #c0392b; font-weight: bold; margin-top: 15px; display: none; font-size: 13px; }
+        footer { padding: 3vh 5%; background: #fff; border-top: 1px solid rgba(46, 26, 71, 0.05); display: flex; justify-content: space-between; align-items: center; }
+        .footer-highlight { font-size: 11px; font-weight: 900; letter-spacing: 2px; }
+        .wa-footer { color: var(--midnight); text-decoration: none; font-size: 14px; font-weight: 900; border-bottom: 2px solid var(--sand-gold); }
+        @media (max-width: 850px) { body { height: auto; overflow: auto; } main { grid-template-columns: 1fr; padding: 40px 10%; gap: 40px; text-align: center; } .info-side { border-right: none; border-bottom: 1px solid rgba(46, 26, 71, 0.1); padding: 0 0 30px 0; } .form-side { justify-content: center; } footer { flex-direction: column; gap: 15px; } }
+    </style>
+</head>
+<body>
+<header><h1 class="brand-name">Persona Research & Consulting</h1></header>
+<main>
+    <div class="info-side">
+        <span class="tagline">Portal Asesmen</span>
+        <p class="instruction-text">Silakan masukkan kata sandi untuk mengakses portal Tes Koran CAT.</p>
+    </div>
+    <div class="form-side">
+        <form class="login-form" onsubmit="return handleLogin(event)">
+            <div class="input-group">
+                <label>Kata Sandi</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+                <div id="errorBox" class="error-msg"></div>
+            </div>
+            <button type="submit" class="btn-luxury">Masuk Portal</button>
+        </form>
+    </div>
+</main>
+<footer>
+    <div class="footer-highlight">BERLAKU S.D. 24 MARET 2026 • MAKS 3 PERANGKAT</div>
+    <a href="https://wa.me/628774255786" class="wa-footer">WA: 0877 425 5786</a>
+</footer>
+
+<script>
+function handleLogin(e) {
+    e.preventDefault();
+    const pass = document.getElementById("password").value;
+    const errorBox = document.getElementById("errorBox");
+    
+    // Config
+    const correctPass = "rakanggapulunk";
+    const expiryDate = new Date("2026-03-24"); 
+    const today = new Date();
+
+    if (today > expiryDate) {
+        errorBox.textContent = "Masa akses portal ini telah berakhir.";
+        errorBox.style.display = "block";
+        return false;
+    }
+
+    let deviceID = localStorage.getItem('persona_v5_id');
+    let devices = parseInt(localStorage.getItem('registered_v5_count') || "0");
+
+    if (!deviceID) {
+        if (devices >= 3) {
+            errorBox.textContent = "Akses ditolak. Maksimal 3 perangkat tercapai.";
+            errorBox.style.display = "block";
+            return false;
+        }
+        deviceID = 'id_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('persona_v5_id', deviceID);
+        localStorage.setItem('registered_v5_count', (devices + 1).toString());
+    }
+
+    if (pass === correctPass) {
+        // PASTIKAN FILE DI GITHUB BERNAMA ver5.html
+        window.location.href = "ver5.html"; 
+    } else {
+        errorBox.textContent = "Kata sandi salah.";
+        errorBox.style.display = "block";
+    }
+    return false;
+}
+</script>
+</body>
+</html>
